@@ -8,8 +8,16 @@
 |---|---|
 | **Business idea** | Marketplace bargaining and bidding — credible two-sided trade. |
 | **North star** | Recruiters can open the demo and complete a believable accept → counter → re-counter loop in under a minute. |
+| **Business KPI** | **Bid acceptance rate** (share of negotiations ending **Sepakat**). |
 | **Live demo** | https://arthursetiawan.github.io/tawarkan/ (static export via portfolio; see [Deploy](#deploy-github-pages)) |
 | **Repo** | https://github.com/arthursetiawan/tawarkan |
+
+## Business outcome (DS lifecycle iter 2)
+
+- **Problem:** Unstructured haggling erodes trust — [docs/problem.md](./docs/problem.md).
+- **EDA:** Synthetic bid/outcome log + [reports/eda_summary.md](./reports/eda_summary.md) (~**49%** sepakat in sim; strategy and first-counter bands).
+- **Product hook:** After the seller counters, the bargain panel shows a **suggested re-counter** derived from EDA (`suggestBuyerReCounter` in `src/lib/bargain.ts`).
+- **Data (synthetic only):** Regenerate with `python3 scripts/generate_bid_log.py` then `python3 scripts/eda_acceptance.py` — see [data/README.md](./data/README.md).
 
 ### In scope (MVP)
 

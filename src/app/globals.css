@@ -394,6 +394,30 @@ input {
   color: var(--out);
 }
 
+.bargain__hint {
+  margin: 0 0 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(15, 107, 82, 0.08);
+  border: 1px dashed rgba(15, 107, 82, 0.35);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.bargain__hint p {
+  margin: 0;
+  flex: 1 1 12rem;
+}
+
+.btn--compact {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.85rem;
+}
+
 .bargain__banner--counter {
   background: rgba(224, 122, 47, 0.14);
   color: var(--accent-deep);

@@ -10,6 +10,7 @@ import {
   loadBargainState,
   saveBargainState,
   submitCounter,
+  suggestBuyerReCounter,
   validateBuyerCounter,
   type BargainState,
 } from "@/lib/bargain";
@@ -81,6 +82,13 @@ export function BargainPanel({ listingId, askPrice, title }: Props) {
   }
 
   const locked = state.phase === "sepakat" || state.phase === "walk_away";
+  const suggestedReCounter = suggestBuyerReCounter(state);
+
+  function onUseSuggested() {
+    if (suggestedReCounter == null) return;
+    setCounterInput(String(suggestedReCounter));
+    setError(null);
+  }
 
   return (
     <aside className="bargain" aria-labelledby="bargain-title">
@@ -126,6 +134,22 @@ export function BargainPanel({ listingId, askPrice, title }: Props) {
           </div>
           <div className="bargain__form bargain__form--nested">
             <div className="bargain__or">atau counter lagi</div>
+            {suggestedReCounter != null && (
+              <div className="bargain__hint" role="note">
+                <p>
+                  Saran counter{" "}
+                  <strong>{formatIDR(suggestedReCounter)}</strong> — dari EDA
+                  sintetis (titik yang sering sepakat di simulasi).
+                </p>
+                <button
+                  type="button"
+                  className="btn btn--ghost btn--compact"
+                  onClick={onUseSuggested}
+                >
+                  Pakai saran
+                </button>
+              </div>
+            )}
             <label className="field">
               <span>
                 Re-counter (antara{" "}

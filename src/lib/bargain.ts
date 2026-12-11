@@ -230,6 +230,26 @@ export function acceptSellerCounter(state: BargainState): BargainState {
   };
 }
 
+/** EDA-informed re-counter hint (42% of gap from buyer); see reports/eda_summary.md */
+export const SUGGEST_GAP_FRACTION = 0.42;
+
+export function suggestBuyerReCounter(state: BargainState): number | null {
+  if (
+    state.phase !== "seller_counter" ||
+    state.lastSellerOffer == null ||
+    state.lastBuyerOffer == null
+  ) {
+    return null;
+  }
+  const low = state.lastBuyerOffer;
+  const high = state.lastSellerOffer;
+  if (high <= low) return null;
+  const gap = high - low;
+  const raw = low + gap * SUGGEST_GAP_FRACTION;
+  const rounded = Math.round(raw / 50_000) * 50_000;
+  return Math.max(low + 50_000, Math.min(high - 50_000, rounded));
+}
+
 export function declineAndWalkAway(state: BargainState): BargainState {
   const offers = [
     ...state.offers,
